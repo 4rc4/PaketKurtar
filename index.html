@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="PaketKurtar - Türkiye'nin gıda kurtarma platformu. Restoran, kafe ve fırınların gün sonunda kalan kaliteli ürünlerini indirimli sürpriz paketler olarak keşfet." />
+  <meta name="keywords" content="paket kurtar, food rescue, indirimli yemek, sürpriz paket, restoran, kafe, fırın, israf önle" />
+  <meta property="og:title" content="PaketKurtar — Lezzetleri Kurtar, Daha Az Öde" />
+  <meta property="og:description" content="Restoran, kafe ve fırınların gün sonunda kalan kaliteli ürünlerini indirimli sürpriz paketler olarak keşfet." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://4rc4.github.io/PaketKurtar/" />
+  <title>PaketKurtar — Lezzetleri Kurtar, Daha Az Öde</title>
+
+  <!-- Google Fonts: Inter + Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Favicon (inline SVG as data URI) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍️</text></svg>" />
+</head>
+<body>
+
+  <!-- ============================
+       HEADER / NAVBAR
+       ============================ -->
+  <header class="header" id="header">
+    <div class="header-inner container">
+
+      <!-- Logo -->
+      <a href="#hero" class="logo" id="logo-link" aria-label="PaketKurtar Ana Sayfa">
+        <span class="logo-icon">🛍️</span>
+        <span class="logo-text">Paket<span class="logo-accent">Kurtar</span></span>
+      </a>
+
+      <!-- City Selector -->
+      <div class="city-selector" id="city-selector-wrap">
+        <span class="city-selector__icon">📍</span>
+        <select id="city-select" class="city-select" aria-label="Şehir seç">
+          <option value="istanbul">İstanbul</option>
+          <option value="ankara">Ankara</option>
+          <option value="izmir">İzmir</option>
+          <option value="bursa">Bursa</option>
+          <option value="antalya">Antalya</option>
+        </select>
+        <span class="city-select-arrow">▾</span>
+      </div>
+
+      <!-- Desktop Nav -->
+      <nav class="nav-desktop" role="navigation" aria-label="Ana menü">
+        <a href="#hero"        class="nav-link" id="nav-home">Ana Sayfa</a>
+        <a href="#packages"   class="nav-link" id="nav-packages">Paketler</a>
+        <a href="#how-it-works" class="nav-link" id="nav-how">Nasıl Çalışır?</a>
+        <a href="#favorites"  class="nav-link" id="nav-favorites">
+          Favoriler
+          <span class="fav-badge" id="fav-badge" aria-live="polite" style="display:none">0</span>
+        </a>
+      </nav>
+
+      <!-- Hamburger (mobile) -->
+      <button class="hamburger" id="hamburger-btn" aria-label="Menüyü aç/kapat" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="ham-line"></span>
+        <span class="ham-line"></span>
+        <span class="ham-line"></span>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Mobil menü" hidden>
+      <nav aria-label="Mobil navigasyon">
+        <a href="#hero"         class="mobile-nav-link" id="m-nav-home">🏠 Ana Sayfa</a>
+        <a href="#packages"    class="mobile-nav-link" id="m-nav-packages">📦 Paketler</a>
+        <a href="#how-it-works" class="mobile-nav-link" id="m-nav-how">❓ Nasıl Çalışır?</a>
+        <a href="#favorites"   class="mobile-nav-link" id="m-nav-favorites">❤️ Favoriler</a>
+      </nav>
+      <!-- City selector in mobile menu -->
+      <div class="mobile-city-wrap">
+        <span>📍</span>
+        <select id="city-select-mobile" class="city-select" aria-label="Şehir seç (mobil)">
+          <option value="istanbul">İstanbul</option>
+          <option value="ankara">Ankara</option>
+          <option value="izmir">İzmir</option>
+          <option value="bursa">Bursa</option>
+          <option value="antalya">Antalya</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================
+       HERO SECTION
+       ============================ -->
+  <section class="hero" id="hero" aria-labelledby="hero-heading">
+    <div class="container hero-inner">
+
+      <!-- Hero Text -->
+      <div class="hero-text animate-hero-text">
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          <span>Türkiye genelinde aktif</span>
+        </div>
+        <h1 class="hero-title" id="hero-heading">
+          Lezzetli yemekleri<br>
+          <span class="hero-title-accent">kurtar,</span> daha az öde.
+        </h1>
+        <p class="hero-subtitle">
+          Restoran, kafe ve fırınların gün sonunda kalan kaliteli ürünlerini
+          indirimli <strong>sürpriz paketler</strong> olarak keşfet.
+          İsrafı önle, cüzdanını koru. 🌿
+        </p>
+        <div class="hero-cta-group">
+          <a href="#packages" class="btn btn-primary" id="hero-cta-packages">
+            <span>📦</span> Paketleri Gör
+          </a>
+          <a href="#how-it-works" class="btn btn-secondary" id="hero-cta-how">
+            <span>▶</span> Nasıl Çalışır?
+          </a>
+        </div>
+        <!-- Mini trust signals -->
+        <div class="hero-trust">
+          <div class="trust-item">
+            <span class="trust-num">120+</span>
+            <span class="trust-label">İşletme</span>
+          </div>
+          <div class="trust-divider"></div>
+          <div class="trust-item">
+            <span class="trust-num">4.8★</span>
+            <span class="trust-label">Puan</span>
+          </div>
+          <div class="trust-divider"></div>
+          <div class="trust-item">
+            <span class="trust-num">3.5K+</span>
+            <span class="trust-label">Kurtarılan</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Visual: Phone Mockup -->
+      <div class="hero-visual animate-hero-visual" aria-hidden="true">
+        <div class="phone-mockup">
+          <div class="phone-screen">
+            <!-- Fake app header -->
+            <div class="phone-app-header">
+              <span class="phone-logo">🛍️ PaketKurtar</span>
+              <span class="phone-city-badge">📍 İstanbul</span>
+            </div>
+            <!-- Mini cards inside phone -->
+            <div class="phone-cards">
+              <div class="phone-card">
+                <div class="phone-card-emoji">🥐</div>
+                <div class="phone-card-info">
+                  <div class="phone-card-name">Simitçi Mehmet</div>
+                  <div class="phone-card-cat">Fırın · 0.3 km</div>
+                  <div class="phone-card-price">
+                    <span class="pc-old">₺45</span>
+                    <span class="pc-new">₺15</span>
+                  </div>
+                </div>
+                <span class="phone-card-badge">-67%</span>
+              </div>
+              <div class="phone-card">
+                <div class="phone-card-emoji">☕</div>
+                <div class="phone-card-info">
+                  <div class="phone-card-name">Cafe Luna</div>
+                  <div class="phone-card-cat">Kafe · 0.8 km</div>
+                  <div class="phone-card-price">
+                    <span class="pc-old">₺80</span>
+                    <span class="pc-new">₺28</span>
+                  </div>
+                </div>
+                <span class="phone-card-badge">-65%</span>
+              </div>
+              <div class="phone-card">
+                <div class="phone-card-emoji">🍱</div>
+                <div class="phone-card-info">
+                  <div class="phone-card-name">Anatolia Bowl</div>
+                  <div class="phone-card-cat">Restoran · 1.2 km</div>
+                  <div class="phone-card-price">
+                    <span class="pc-old">₺120</span>
+                    <span class="pc-new">₺40</span>
+                  </div>
+                </div>
+                <span class="phone-card-badge">-67%</span>
+              </div>
+            </div>
+            <!-- Bottom nav bar -->
+            <div class="phone-nav-bar">
+              <span class="pnb-item active">🏠</span>
+              <span class="pnb-item">🔍</span>
+              <span class="pnb-item">❤️</span>
+              <span class="pnb-item">👤</span>
+            </div>
+          </div>
+          <!-- Phone decoration -->
+          <div class="phone-glow"></div>
+        </div>
+        <!-- Floating badges around phone -->
+        <div class="float-badge float-badge--1">
+          <span>🎉</span>
+          <div>
+            <div class="fb-title">Rezerve edildi!</div>
+            <div class="fb-sub">Simitçi Mehmet</div>
+          </div>
+        </div>
+        <div class="float-badge float-badge--2">
+          <span>🌱</span>
+          <div>
+            <div class="fb-title">3.500+ paket</div>
+            <div class="fb-sub">kurtarıldı</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero background decorations -->
+    <div class="hero-blob hero-blob--1" aria-hidden="true"></div>
+    <div class="hero-blob hero-blob--2" aria-hidden="true"></div>
+  </section>
+
+  <!-- ============================
+       STATISTICS SECTION
+       ============================ -->
+  <section class="stats-section" id="stats" aria-label="İstatistikler">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card scroll-reveal">
+          <div class="stat-icon">🏪</div>
+          <div class="stat-number" data-target="120">0</div>
+          <div class="stat-plus">+</div>
+          <div class="stat-label">Aktif İşletme</div>
+          <div class="stat-desc">5 şehirde hizmet veriyoruz</div>
+        </div>
+        <div class="stat-card scroll-reveal">
+          <div class="stat-icon">⭐</div>
+          <div class="stat-number" id="stat-rating" data-target="48">0</div>
+          <div class="stat-label">Ortalama Puan</div>
+          <div class="stat-desc">Kullanıcılarımız bizi seviyor</div>
+        </div>
+        <div class="stat-card scroll-reveal">
+          <div class="stat-icon">📦</div>
+          <div class="stat-number" data-target="3500">0</div>
+          <div class="stat-plus">+</div>
+          <div class="stat-label">Kurtarılan Paket</div>
+          <div class="stat-desc">İsraf önlendi, tasarruf edildi</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       FILTER & SEARCH AREA
+       ============================ -->
+  <section class="packages-section" id="packages" aria-labelledby="packages-heading">
+    <div class="container">
+
+      <!-- Section Header -->
+      <div class="section-header scroll-reveal">
+        <div class="section-badge">📦 Sürpriz Paketler</div>
+        <h2 class="section-title" id="packages-heading">Yakınındaki Paketler</h2>
+        <p class="section-subtitle">
+          Her gün güncellenen fırsat paketleri — sınırlı stok, hızlı hareket et!
+        </p>
+      </div>
+
+      <!-- Search & Filter Controls -->
+      <div class="filter-bar scroll-reveal">
+        <!-- Search Input -->
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Restoran, kafe veya paket ara..."
+            aria-label="Paket ara"
+            autocomplete="off"
+          />
+          <button class="search-clear" id="search-clear" aria-label="Aramayı temizle" style="display:none">✕</button>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="category-filters" role="group" aria-label="Kategori filtresi">
+          <button class="cat-btn active" data-cat="tumu" id="cat-tumu">Tümü</button>
+          <button class="cat-btn" data-cat="firin" id="cat-firin">🥐 Fırın</button>
+          <button class="cat-btn" data-cat="kafe" id="cat-kafe">☕ Kafe</button>
+          <button class="cat-btn" data-cat="restoran" id="cat-restoran">🍽️ Restoran</button>
+          <button class="cat-btn" data-cat="tatli" id="cat-tatli">🍰 Tatlı</button>
+          <button class="cat-btn" data-cat="vegan" id="cat-vegan">🌱 Vegan</button>
+        </div>
+
+        <!-- Sort Select -->
+        <div class="sort-wrap">
+          <label for="sort-select" class="sort-label">Sırala:</label>
+          <select id="sort-select" class="sort-select" aria-label="Sıralama seçeneği">
+            <option value="distance">En Yakın Teslim</option>
+            <option value="price">En Ucuz</option>
+            <option value="rating">En Yüksek Puan</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Results Count -->
+      <div class="results-info" aria-live="polite">
+        <span id="results-count">12 paket bulundu</span>
+        <span class="results-city" id="results-city">📍 İstanbul</span>
+      </div>
+
+      <!-- Package Grid -->
+      <div class="packages-grid" id="packages-grid" role="list" aria-label="Paket listesi">
+        <!-- Dynamically populated by script.js -->
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state" id="empty-state" style="display:none" aria-live="polite">
+        <div class="empty-icon">🔍</div>
+        <h3 class="empty-title">Paket bulunamadı</h3>
+        <p class="empty-desc">Farklı bir arama veya kategori dene.</p>
+        <button class="btn btn-secondary" id="reset-filters-btn">Filtreleri Sıfırla</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       HOW IT WORKS SECTION
+       ============================ -->
+  <section class="how-section" id="how-it-works" aria-labelledby="how-heading">
+    <div class="container">
+
+      <div class="section-header scroll-reveal">
+        <div class="section-badge">❓ Nasıl Çalışır?</div>
+        <h2 class="section-title" id="how-heading">3 Adımda Lezzetleri Kurtar</h2>
+        <p class="section-subtitle">Kolay, hızlı ve sürdürülebilir. Hem cüzdanın hem de gezegen kazanıyor.</p>
+      </div>
+
+      <div class="steps-grid">
+        <!-- Step 1 -->
+        <div class="step-card scroll-reveal" aria-labelledby="step1-title">
+          <div class="step-number">01</div>
+          <div class="step-icon-wrap">
+            <div class="step-icon">🗺️</div>
+          </div>
+          <h3 class="step-title" id="step1-title">Yakındaki paketleri keşfet</h3>
+          <p class="step-desc">
+            Şehrini seç, kategorilere göre filtrele. Her gün güncellenen indirimli sürpriz
+            paketleri haritanda veya liste görünümünde keşfet.
+          </p>
+          <div class="step-connector" aria-hidden="true">→</div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step-card scroll-reveal" aria-labelledby="step2-title">
+          <div class="step-number">02</div>
+          <div class="step-icon-wrap">
+            <div class="step-icon">📲</div>
+          </div>
+          <h3 class="step-title" id="step2-title">Sürpriz paketini rezerve et</h3>
+          <p class="step-desc">
+            Beğendiğin paketi seç, detaylarını incele. Tek tıkla rezerve et.
+            Ödeme ve onay anında tamamlanır.
+          </p>
+          <div class="step-connector" aria-hidden="true">→</div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step-card scroll-reveal" aria-labelledby="step3-title">
+          <div class="step-number">03</div>
+          <div class="step-icon-wrap">
+            <div class="step-icon">🏃</div>
+          </div>
+          <h3 class="step-title" id="step3-title">Belirtilen saatte teslim al</h3>
+          <p class="step-desc">
+            Gösterilen zaman aralığında işletmene git, paketini al. Ne alacağını
+            tam bilmeyeceksin — sürpriz bu! Ama kalite garanti.
+          </p>
+        </div>
+      </div>
+
+      <!-- Why PaketKurtar? -->
+      <div class="why-grid scroll-reveal">
+        <div class="why-item">
+          <span class="why-icon">💰</span>
+          <div>
+            <strong>%67'ye kadar indirim</strong>
+            <span>Normal fiyatın çok altında</span>
+          </div>
+        </div>
+        <div class="why-item">
+          <span class="why-icon">🌍</span>
+          <div>
+            <strong>İsrafı önle</strong>
+            <span>Her paket gezegene katkı</span>
+          </div>
+        </div>
+        <div class="why-item">
+          <span class="why-icon">🎁</span>
+          <div>
+            <strong>Sürpriz ama kaliteli</strong>
+            <span>İçerik gün sonuna göre değişir</span>
+          </div>
+        </div>
+        <div class="why-item">
+          <span class="why-icon">⚡</span>
+          <div>
+            <strong>Hızlı rezervasyon</strong>
+            <span>30 saniyede tamamla</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       FOR BUSINESSES SECTION
+       ============================ -->
+  <section class="business-section" id="for-business" aria-labelledby="business-heading">
+    <div class="container">
+      <div class="business-inner scroll-reveal">
+        <div class="business-content">
+          <div class="section-badge section-badge--light">🏪 İşletmeler İçin</div>
+          <h2 class="business-title" id="business-heading">İşletmen mi var?</h2>
+          <p class="business-desc">
+            Gün sonunda kalan ürünlerini çöpe atmak yerine indirimli paketlere dönüştür.
+            Hem gelir elde et, hem israfı önle, hem de yeni müşterilere ulaş.
+          </p>
+          <ul class="business-benefits">
+            <li>✅ Kurulum ücreti yok</li>
+            <li>✅ Sadece satıştan komisyon</li>
+            <li>✅ Panel erişimi ve analitik</li>
+            <li>✅ Ortalama %28 ek gelir</li>
+          </ul>
+          <button class="btn btn-primary btn-lg" id="open-business-form" aria-controls="business-modal">
+            <span>🚀</span> İşletme Olarak Katıl
+          </button>
+        </div>
+        <div class="business-visual" aria-hidden="true">
+          <div class="bv-stat">
+            <div class="bv-stat-num">₺2.800</div>
+            <div class="bv-stat-label">Aylık Ort. Ek Gelir</div>
+          </div>
+          <div class="bv-stat">
+            <div class="bv-stat-num">87%</div>
+            <div class="bv-stat-label">İsraf Azalması</div>
+          </div>
+          <div class="bv-stat">
+            <div class="bv-stat-num">15dk</div>
+            <div class="bv-stat-label">Kurulum Süresi</div>
+          </div>
+          <div class="bv-badge">🌟 Önerilen Platform</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       FAVORITES SECTION
+       ============================ -->
+  <section class="favorites-section" id="favorites" aria-labelledby="favorites-heading">
+    <div class="container">
+      <div class="section-header scroll-reveal">
+        <div class="section-badge">❤️ Favorilerim</div>
+        <h2 class="section-title" id="favorites-heading">Favori Paketlerim</h2>
+        <p class="section-subtitle">Beğendiğin paketleri buraya kaydet, kolayca geri dön.</p>
+      </div>
+
+      <!-- Favorites Grid (populated by JS) -->
+      <div class="favorites-grid" id="favorites-grid" role="list" aria-label="Favori paketler">
+      </div>
+
+      <!-- Empty State for Favorites -->
+      <div class="favorites-empty" id="favorites-empty" aria-live="polite">
+        <div class="fe-icon">💔</div>
+        <h3 class="fe-title">Henüz favori paket eklemedin</h3>
+        <p class="fe-desc">Paket kartlarındaki ❤️ butonuna basarak favorilere ekleyebilirsin.</p>
+        <a href="#packages" class="btn btn-secondary">Paketleri Keşfet</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================
+       FOOTER
+       ============================ -->
+  <footer class="footer" id="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <!-- Brand -->
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <span>🛍️</span>
+            <span>Paket<span class="footer-accent">Kurtar</span></span>
+          </div>
+          <p class="footer-tagline">
+            Gıda israfını önle, indirimli sürpriz paketlerle lezzetleri kurtar.
+            Türkiye'nin yemek kurtarma platformu. 🌱
+          </p>
+          <!-- Social Links -->
+          <div class="social-links">
+            <a href="#" class="social-link" id="social-instagram" aria-label="Instagram">
+              <span>📸</span>
+            </a>
+            <a href="#" class="social-link" id="social-twitter" aria-label="Twitter / X">
+              <span>🐦</span>
+            </a>
+            <a href="#" class="social-link" id="social-tiktok" aria-label="TikTok">
+              <span>🎵</span>
+            </a>
+            <a href="#" class="social-link" id="social-linkedin" aria-label="LinkedIn">
+              <span>💼</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Footer Links -->
+        <div class="footer-links-group">
+          <h4 class="footer-link-title">Platform</h4>
+          <ul class="footer-links">
+            <li><a href="#packages" id="footer-packages">Paketler</a></li>
+            <li><a href="#how-it-works" id="footer-how">Nasıl Çalışır?</a></li>
+            <li><a href="#for-business" id="footer-business">İşletmeler</a></li>
+            <li><a href="#favorites" id="footer-fav">Favoriler</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-group">
+          <h4 class="footer-link-title">Şirket</h4>
+          <ul class="footer-links">
+            <li><a href="#" id="footer-about">Hakkımızda</a></li>
+            <li><a href="#" id="footer-contact">İletişim</a></li>
+            <li><a href="#" id="footer-blog">Blog</a></li>
+            <li><a href="#" id="footer-press">Basın</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-group">
+          <h4 class="footer-link-title">Yasal</h4>
+          <ul class="footer-links">
+            <li><a href="#" id="footer-privacy">Gizlilik Politikası</a></li>
+            <li><a href="#" id="footer-terms">Kullanım Şartları</a></li>
+            <li><a href="#" id="footer-cookie">Çerez Politikası</a></li>
+            <li><a href="#" id="footer-kvkk">KVKK Metni</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <p>© 2025 PaketKurtar. Tüm hakları saklıdır.</p>
+        <p class="footer-made">Made with ❤️ &amp; 🌍 in Türkiye</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================
+       PACKAGE DETAIL MODAL
+       ============================ -->
+  <div class="modal-overlay" id="package-modal" role="dialog" aria-modal="true" aria-labelledby="modal-package-name" hidden>
+    <div class="modal-container">
+      <button class="modal-close" id="modal-close-btn" aria-label="Modalı kapat">✕</button>
+
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <div class="modal-emoji" id="modal-emoji" aria-hidden="true">🥐</div>
+        <div class="modal-header-info">
+          <div class="modal-category-badge" id="modal-category-badge">Fırın</div>
+          <h2 class="modal-package-name" id="modal-package-name">Sürpriz Fırın Paketi</h2>
+          <div class="modal-restaurant" id="modal-restaurant">🏪 Simitçi Mehmet</div>
+        </div>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="modal-body">
+
+        <!-- Price Row -->
+        <div class="modal-price-row">
+          <div class="modal-price-block">
+            <span class="modal-old-price" id="modal-old-price">₺45</span>
+            <span class="modal-new-price" id="modal-new-price">₺15</span>
+            <span class="modal-discount-badge" id="modal-discount-badge">-67%</span>
+          </div>
+          <div class="modal-rating" id="modal-rating">⭐ 4.8</div>
+        </div>
+
+        <!-- Description -->
+        <div class="modal-section">
+          <h3 class="modal-section-title">📝 Paket Hakkında</h3>
+          <p class="modal-desc" id="modal-desc">Yükleniyor...</p>
+        </div>
+
+        <!-- Possible Contents -->
+        <div class="modal-section">
+          <h3 class="modal-section-title">🎁 Bu pakette neler olabilir?</h3>
+          <p class="modal-surprise-note">
+            <em>⚠️ Kesin içerik garanti edilmez — bu bir sürpriz paket! İçerik gün sonuna göre değişir.</em>
+          </p>
+          <ul class="modal-contents" id="modal-contents">
+            <!-- Populated by JS -->
+          </ul>
+        </div>
+
+        <!-- Pickup Info -->
+        <div class="modal-info-grid">
+          <div class="modal-info-card">
+            <span class="mic-icon">🕐</span>
+            <div>
+              <div class="mic-label">Teslim Alma Saati</div>
+              <div class="mic-value" id="modal-pickup-time">18:00 – 20:00</div>
+            </div>
+          </div>
+          <div class="modal-info-card">
+            <span class="mic-icon">📍</span>
+            <div>
+              <div class="mic-label">Adres</div>
+              <div class="mic-value" id="modal-address">Yükleniyor...</div>
+            </div>
+          </div>
+          <div class="modal-info-card">
+            <span class="mic-icon">📦</span>
+            <div>
+              <div class="mic-label">Kalan Adet</div>
+              <div class="mic-value" id="modal-stock">3 adet</div>
+            </div>
+          </div>
+          <div class="modal-info-card">
+            <span class="mic-icon">⭐</span>
+            <div>
+              <div class="mic-label">İşletme Puanı</div>
+              <div class="mic-value" id="modal-rating-detail">4.8 / 5.0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Map Placeholder -->
+        <div class="modal-section">
+          <h3 class="modal-section-title">🗺️ Konum</h3>
+          <div class="map-placeholder" aria-label="Harita placeholder">
+            <div class="map-pin-anim">📍</div>
+            <div class="map-placeholder-text">
+              <strong id="modal-map-restaurant">Simitçi Mehmet</strong><br>
+              <span id="modal-map-address">Karaköy, İstanbul</span>
+            </div>
+            <div class="map-note">Demo sürümünde harita entegrasyonu aktif değil</div>
+          </div>
+        </div>
+
+        <!-- Allergen Warning -->
+        <div class="allergen-block">
+          <span class="allergen-icon">⚠️</span>
+          <div>
+            <strong>Alerjen Uyarısı</strong>
+            <p id="modal-allergen">Bu paket gluten, laktoz veya fındık içerebilir. Alerjenler hakkında işletmeye başvurun.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer / Action -->
+      <div class="modal-footer">
+        <button class="btn btn-primary btn-full" id="reserve-btn" aria-live="polite">
+          <span class="reserve-btn-icon">🛒</span>
+          <span class="reserve-btn-text">Rezerve Et</span>
+        </button>
+        <p class="modal-cancel-note">* Demo sürümünde ödeme alınmaz. Rezervasyon simüle edilir.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================
+       BUSINESS FORM MODAL
+       ============================ -->
+  <div class="modal-overlay" id="business-modal" role="dialog" aria-modal="true" aria-labelledby="business-modal-title" hidden>
+    <div class="modal-container modal-container--sm">
+      <button class="modal-close" id="business-modal-close" aria-label="Modalı kapat">✕</button>
+
+      <div class="modal-header">
+        <div class="modal-emoji">🏪</div>
+        <div class="modal-header-info">
+          <h2 class="modal-package-name" id="business-modal-title">İşletme Başvurusu</h2>
+          <div class="modal-restaurant">Demo başvuru formu</div>
+        </div>
+      </div>
+
+      <form class="business-form" id="business-form" novalidate>
+        <div class="form-group">
+          <label for="biz-name" class="form-label">İşletme Adı *</label>
+          <input type="text" id="biz-name" class="form-input" placeholder="Örn: Simitçi Mehmet" required autocomplete="organization" />
+          <span class="form-error" id="biz-name-err"></span>
+        </div>
+        <div class="form-group">
+          <label for="biz-phone" class="form-label">Telefon *</label>
+          <input type="tel" id="biz-phone" class="form-input" placeholder="0 5XX XXX XX XX" required autocomplete="tel" />
+          <span class="form-error" id="biz-phone-err"></span>
+        </div>
+        <div class="form-group">
+          <label for="biz-city" class="form-label">Şehir *</label>
+          <select id="biz-city" class="form-input" required>
+            <option value="">Şehir seçin</option>
+            <option value="istanbul">İstanbul</option>
+            <option value="ankara">Ankara</option>
+            <option value="izmir">İzmir</option>
+            <option value="bursa">Bursa</option>
+            <option value="antalya">Antalya</option>
+          </select>
+          <span class="form-error" id="biz-city-err"></span>
+        </div>
+        <div class="form-group">
+          <label for="biz-type" class="form-label">Paket Türü *</label>
+          <select id="biz-type" class="form-input" required>
+            <option value="">Tür seçin</option>
+            <option value="firin">Fırın / Pastane</option>
+            <option value="kafe">Kafe</option>
+            <option value="restoran">Restoran</option>
+            <option value="tatli">Tatlı / Dondurma</option>
+            <option value="vegan">Vegan / Sağlıklı Beslenme</option>
+            <option value="diger">Diğer</option>
+          </select>
+          <span class="form-error" id="biz-type-err"></span>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" id="business-submit-btn">
+          <span>🚀</span> Başvuruyu Gönder
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================
+       TOAST CONTAINER
+       ============================ -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Main Script -->
+  <script src="script.js"></script>
+</body>
+</html>
